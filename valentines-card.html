@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Animated background flowers */
+        .flower-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.6;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .flower.tulip {
+            color: #ff69b4;
+            animation-duration: 12s;
+        }
+
+        .flower.rose {
+            color: #ff1493;
+            animation-duration: 18s;
+        }
+
+        .flower.sunflower {
+            color: #ffd700;
+            animation-duration: 14s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Card container */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card {
+            width: 400px;
+            height: 500px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #ffeef7 0%, #fff5f8 100%);
+            color: #333;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+        }
+
+        .card-front h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .card-front p {
+            font-size: 1.2rem;
+            text-align: center;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+
+        .card-back h2 {
+            font-size: 2rem;
+            color: #c44569;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+
+        .letter-content p {
+            margin-bottom: 15px;
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.8);
+            animation: heartFloat 3s infinite ease-in-out;
+        }
+
+        @keyframes heartFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 0.4;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background flowers -->
+    <div class="flower-container" id="flowerContainer"></div>
+
+    <!-- Card -->
+    <div class="card-container">
+        <div class="card" id="card">
+            <div class="card-front">
+                <div class="hearts" id="hearts"></div>
+                <h1>💕</h1>
+                <h1>Happy Valentine's Day</h1>
+                <p>Click to open your card</p>
+                <div class="click-hint">💌 Click me!</div>
+            </div>
+            <div class="card-back">
+                <h2>💌 My Dearest Love</h2>
+                <div class="letter-content">
+                    <p>Hi Loveyyy Doveyyy my Sugar Plump Gumdrop Pokiee Bear, Happy Valentines Day loveyyy ⸜(｡˃ ᵕ ˂ )⸝♡</p>
+                    <p>Loveyyy I love you so so so much foe</p>
+                    <p>Thank you for being you, for loving me, and for making every day feel like Valentine's Day.</p>
+                    <p style="text-align: right; margin-top: 30px; font-style: italic;">
+                        With all my love,<br>
+                        Forever yours 💕
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background music (hidden audio element) -->
+    <audio id="backgroundMusic" loop>
+        <source src="those eyes.mp3" type="audio/mpeg">
+        <!-- Fallback: You can replace this with your own music file -->
+    </audio>
+
+    <script>
+        // Create animated flowers
+        const flowerContainer = document.getElementById('flowerContainer');
+        const flowerTypes = [
+            { emoji: '🌷', class: 'tulip' },
+            { emoji: '🌹', class: 'rose' },
+            { emoji: '🌻', class: 'sunflower' }
+        ];
+
+        function createFlower() {
+            const flower = document.createElement('div');
+            const type = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+            flower.className = `flower ${type.class}`;
+            flower.textContent = type.emoji;
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.animationDelay = Math.random() * 5 + 's';
+            flower.style.animationDuration = (10 + Math.random() * 10) + 's';
+            flowerContainer.appendChild(flower);
+
+            // Remove flower after animation
+            setTimeout(() => {
+                flower.remove();
+            }, 20000);
+        }
+
+        // Create flowers continuously
+        setInterval(createFlower, 2000);
+        // Create initial flowers
+        for (let i = 0; i < 10; i++) {
+            setTimeout(() => createFlower(), i * 500);
+        }
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.bottom = '-50px';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('hearts').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+
+        setInterval(createHeart, 800);
+
+        // Card flip functionality
+        const card = document.getElementById('card');
+        const music = document.getElementById('backgroundMusic');
+        let isFlipped = false;
+        let musicStarted = false;
+
+        card.addEventListener('click', () => {
+            isFlipped = !isFlipped;
+            card.classList.toggle('flipped', isFlipped);
+
+            // Start music when card is first opened
+            if (!musicStarted && isFlipped) {
+                music.play().catch(e => {
+                    console.log('Audio autoplay prevented. User interaction required.');
+                });
+                musicStarted = true;
+            }
+        });
+
+        // Add some sparkle effect on click
+        card.addEventListener('click', (e) => {
+            const sparkle = document.createElement('div');
+            sparkle.style.position = 'absolute';
+            sparkle.style.left = e.offsetX + 'px';
+            sparkle.style.top = e.offsetY + 'px';
+            sparkle.style.fontSize = '2rem';
+            sparkle.textContent = '✨';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.animation = 'heartFloat 1s ease-out forwards';
+            card.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 1000);
+        });
+    </script>
+</body>
+</html>
